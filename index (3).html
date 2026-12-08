@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhruv Yadav · AI Automation Engineer</title>
+<meta name="claude:search" content="A dark, one-page developer portfolio for an AI automation engineer who builds signal-based lead generation systems with n8n, Make.com and agentic AI. Visitors browse workflows, play an animated step-through of a lead moving through four automation workflows, read projects and skills, download a resume, and get in touch by form, booking link, email, LinkedIn, WhatsApp or phone. Near-black background, blue and cyan accents, monospace labels, node-graph style workflow canvas.">
+<meta name="description" content="Dhruv Yadav, AI automation engineer. Signal-based lead generation systems and AI agents built with n8n, Make.com, Python and LLMs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: engineer's portfolio, dark control-room, results first.
+   IDEA: a live n8n canvas: one lead travels through four workflows.
+   PICTURE: animated node graph with counters, narration and a lead record.
+   COLOUR and TYPE: near-black, blue + cyan accents, orange for data stores; Geist + JetBrains Mono.
+   LAYOUT: centered hero over a particle network, then sections with mono labels and cards. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{color-scheme:dark;--bg:#0e0e0e;--s1:#1a1a1a;--s2:#222;--bd:#2a2a2a;--bda:rgba(173,198,255,.25);
+--tx:#e5e2e1;--mu:#8c909f;--blue:#adc6ff;--bb:#4d8eff;--cy:#4cd7f6;--or:#ffb786;--gr:#22c55e;--rd:#f87171;
+--glow:rgba(77,142,255,.18);--mono:'JetBrains Mono',ui-monospace,monospace}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+::selection{background:rgba(77,142,255,.3)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.ph{border-bottom:1.5px dashed var(--or);color:var(--or)}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:100;padding:14px clamp(16px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:16px;background:rgba(14,14,14,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd)}
+.logo{font:500 13px var(--mono);color:var(--blue);letter-spacing:.08em;text-decoration:none}
+.nl{display:flex;gap:24px;list-style:none}
+.nl a{color:var(--mu);text-decoration:none;font-size:14px;transition:color .2s}.nl a:hover{color:var(--tx)}
+.nbtn{text-decoration:none;background:var(--bb);color:#fff;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:500;box-shadow:0 0 20px var(--glow);white-space:nowrap}
+/* layout */
+section{padding:110px clamp(16px,3vw,40px);max-width:1280px;margin:0 auto}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--bd),transparent);max-width:1280px;margin:0 auto}
+.lbl{font:500 11px var(--mono);letter-spacing:.15em;color:var(--cy);text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(30px,4.2vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:16px;text-wrap:balance}
+h2 span{color:var(--blue)}
+.lead{color:var(--mu);max-width:680px;font-size:17px;margin-bottom:48px}
+.fade{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.fade.in{opacity:1;transform:none}
+/* hero */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px clamp(16px,3vw,40px) 64px;overflow:hidden;max-width:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hi{position:relative;z-index:1;max-width:980px;width:100%}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(76,215,246,.08);border:1px solid rgba(76,215,246,.2);border-radius:100px;padding:6px 16px;margin-bottom:28px;font:12px var(--mono);color:var(--cy);letter-spacing:.08em}
+.badge::before{content:'';width:6px;height:6px;background:var(--cy);border-radius:50%;animation:pd 2s infinite}
+@keyframes pd{50%{opacity:.3}}
+h1{font-size:clamp(46px,8vw,86px);font-weight:700;letter-spacing:-.04em;line-height:1.05;margin-bottom:12px}
+h1 span{color:var(--blue)}
+.typing{font-size:clamp(18px,2.5vw,25px);color:var(--mu);min-height:40px;margin-bottom:20px}
+#typed{color:var(--cy)}.cur{animation:bl 1s step-end infinite}@keyframes bl{50%{opacity:0}}
+.hd{max-width:640px;margin:0 auto 36px;color:var(--mu);font-size:17px;line-height:1.7}.hd strong{color:var(--tx);font-weight:500}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.bp,.bo{padding:13px 26px;border-radius:8px;font:15px Geist,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;min-height:46px}
+.bp{background:var(--bb);color:#fff;border:0;font-weight:500;box-shadow:0 0 30px var(--glow)}.bp:hover{background:#6baeff;transform:translateY(-1px)}
+.bo{background:transparent;color:var(--tx);border:1px solid var(--bda)}.bo:hover{border-color:var(--blue);color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:52px}
+.st{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:20px 16px}
+.st b{display:inline-block;font-size:34px;font-weight:700;color:var(--blue);letter-spacing:-.02em;line-height:1.1}
+.st b.ph{color:var(--or)}
+.st small{display:block;font:10px var(--mono);color:var(--mu);letter-spacing:.08em;margin-top:6px;text-transform:uppercase}
+/* board */
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:24px}
+.bh{display:flex;align-items:center;gap:8px;font:11px var(--mono);letter-spacing:.12em;margin-bottom:16px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.card ul{list-style:none;display:grid;gap:12px}
+.card li{font-size:14px;color:var(--mu);padding-left:14px;position:relative}
+.card li::before{content:'';position:absolute;left:0;top:10px;width:5px;height:1px;background:var(--mu)}
+.card li strong{color:var(--tx);font-weight:500}
+/* explorer */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{background:transparent;border:1px solid var(--bd);color:var(--mu);border-radius:100px;padding:8px 16px;font:11px var(--mono);letter-spacing:.08em;cursor:pointer;min-height:36px}
+.tab:hover{color:var(--tx);border-color:var(--bda)}
+.tab[aria-selected=true]{background:rgba(77,142,255,.12);border-color:var(--bb);color:var(--blue)}
+.ex{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px}
+.wl{display:grid;gap:8px;align-content:start}
+.wi{text-align:left;background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;color:var(--tx);font:500 14px Geist,sans-serif;cursor:pointer}
+.wi small{display:block;font:10px var(--mono);color:var(--mu);letter-spacing:.06em;margin-top:2px}
+.wi[aria-selected=true]{border-color:var(--bb);background:rgba(77,142,255,.08)}
+.wd h3{font-size:22px;margin:6px 0 10px}.wd p{color:var(--mu);font-size:15px}
+.wd ol{margin:14px 0 0 18px;color:var(--mu);font-size:14px;display:grid;gap:6px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin-top:18px;font-size:13px}
+.kv dt{font:11px var(--mono);color:var(--mu);letter-spacing:.06em;padding-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:11px var(--mono);padding:3px 9px;border-radius:6px;background:rgba(76,215,246,.08);border:1px solid rgba(76,215,246,.2);color:var(--cy)}
+/* lead flow */
+.lf{background:#111;border:1px solid var(--bd);border-radius:16px;padding:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar .b{display:flex;gap:8px;flex-wrap:wrap}
+.lfb{background:var(--s1);border:1px solid var(--bd);color:var(--tx);border-radius:6px;padding:8px 12px;font:11px var(--mono);letter-spacing:.08em;cursor:pointer;min-height:36px}
+.lfb:hover{border-color:var(--bda)}
+.clock{font:11px var(--mono);color:var(--cy);border:1px solid rgba(76,215,246,.3);border-radius:6px;padding:6px 10px;letter-spacing:.08em}
+.lm{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+.met{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-bottom:12px}
+.mt{background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;transition:border-color .3s}
+.mt small{display:block;font:9.5px var(--mono);color:var(--mu);letter-spacing:.08em;text-transform:uppercase}
+.mt b{font:600 20px var(--mono);color:var(--tx)}
+.mt.hot{border-color:var(--cy)}.mt.hot b{color:var(--cy)}
+.flow{background:radial-gradient(circle,#ffffff0d 1px,transparent 1px) 0 0/18px 18px,#0b0b0b;border:1px solid var(--bd);border-radius:12px;padding:18px 14px 14px;overflow-x:auto}
+.wf{margin-bottom:18px}.wf:last-child{margin-bottom:0}
+.wfh{font:10px var(--mono);color:var(--mu);letter-spacing:.1em;margin-bottom:12px;text-transform:uppercase}
+.wfh b{color:var(--cy);font-weight:500}
+.nodes{display:flex;gap:18px;min-width:max-content}
+.nd{position:relative;width:124px;background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--tx);text-align:left;font-family:inherit;transition:all .3s}
+.nd+.nd::before{content:'';position:absolute;left:-19px;top:50%;width:18px;height:1px;background:#3a3a3a}
+.nd i{display:block;font:normal 9px var(--mono);letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
+.nd b{display:block;font-size:13px;font-weight:600;line-height:1.25;margin:2px 0}
+.nd small{display:block;font-size:11px;color:var(--mu);line-height:1.3}
+.nd.db i{color:var(--or)}.nd.ai i{color:#c4a7ff}
+.nd.done{border-color:#2f3b52}.nd.done i::after{content:' ✓';color:var(--gr)}
+.nd.done+.nd::before,.nd.on::before{background:var(--bb)}
+.nd.on{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 0 24px rgba(76,215,246,.25);background:#132027}
+.nd .tag{position:absolute;top:-11px;right:8px;font:9px var(--mono);background:var(--cy);color:#001318;padding:1px 6px;border-radius:4px;display:none}
+.nd.on .tag{display:block}
+.side{display:grid;gap:14px;align-content:start}
+.nar,.rec{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:16px}
+.nh{display:flex;justify-content:space-between;align-items:center;font:10px var(--mono);color:var(--mu);letter-spacing:.08em}
+.pill{border:1px solid var(--or);color:var(--or);border-radius:100px;padding:1px 8px;font-size:9.5px}
+.nar h4{font-size:18px;margin:12px 0 6px;overflow-wrap:anywhere}.nar p{font-size:14px;color:var(--mu)}
+.key{margin-top:12px;background:#111;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;font-size:13px}
+.key small{display:block;font:9.5px var(--mono);color:var(--cy);letter-spacing:.1em;margin-bottom:4px}
+.nav2{display:flex;gap:8px;margin-top:14px}.nav2 button{flex:1}
+.nav2 #nx{background:var(--bb);border-color:var(--bb);color:#fff}
+.hint{font:10px var(--mono);color:var(--mu);text-align:center;margin-top:8px}
+.rec h5{font:500 10px var(--mono);letter-spacing:.12em;color:var(--cy)}
+.rec p{font-size:12px;color:var(--mu);margin:4px 0 10px}
+.rec dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font:11.5px var(--mono)}
+.rec dt{color:var(--mu)}.rec dd{text-align:right;overflow-wrap:anywhere;transition:color .4s}
+.rec dd.new{color:var(--cy)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.sd{width:12px;height:12px;border-radius:50%;background:#333;border:0;cursor:pointer;padding:0}
+.sd.done{background:var(--bb)}.sd.on{background:var(--cy);box-shadow:0 0 0 3px rgba(76,215,246,.25)}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.pw{font:10px var(--mono);color:var(--cy);letter-spacing:.1em}
+.pn{font-weight:600;margin:4px 0}.pwhen{display:inline-block;font:10px var(--mono);color:var(--mu);border:1px solid var(--bd);padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.card p{font-size:14px;color:var(--mu)}
+/* reliability */
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.num{font:10px var(--mono);color:var(--cy);letter-spacing:.1em;margin-bottom:8px}
+.card h3{font-size:17px;margin-bottom:6px}
+/* projects */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.meta div{background:#111;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:13px}
+.meta small{display:block;font:9.5px var(--mono);color:var(--mu);letter-spacing:.08em}
+.pf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:16px 0}
+.fs{font:11px var(--mono);padding:6px 10px;border-radius:6px;background:#111;border:1px solid var(--bd)}
+.fs:first-child{border-color:var(--cy);color:var(--cy)}.fs:last-child{border-color:var(--bb);color:var(--blue)}
+.ar{color:var(--mu);font-size:12px}
+.kp{margin-bottom:14px}.kp small{display:block;font:10px var(--mono);color:var(--cy);letter-spacing:.1em;margin-bottom:8px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;border-top:1px solid var(--bd);padding-top:14px}
+.res b{display:inline-block;font-size:26px;color:var(--blue);letter-spacing:-.02em}.res b.ph{color:var(--or);font-size:22px}.res small{display:block;font-size:12px;color:var(--mu)}
+/* experience */
+.xp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+.when{font:11px var(--mono);color:var(--cy);letter-spacing:.1em;margin-bottom:8px}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sk h3{font:500 11px var(--mono);letter-spacing:.12em;color:var(--mu);margin-bottom:12px;text-transform:uppercase}
+/* resume */
+.cvb{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(77,142,255,.12),rgba(76,215,246,.06));border:1px solid var(--bda);border-radius:16px;padding:clamp(22px,4vw,40px)}
+.cvb h3{font-size:26px;letter-spacing:-.02em}.cvb p{color:var(--mu);margin-top:6px}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;text-align:left}
+form{display:grid;gap:14px}
+label{font:11px var(--mono);letter-spacing:.08em;color:var(--mu);display:grid;gap:6px;text-transform:uppercase}
+input,textarea,select{font:16px Geist,sans-serif;padding:12px 14px;border-radius:8px;border:1px solid var(--bd);background:#111;color:var(--tx);width:100%}
+input:focus,textarea:focus,select:focus{border-color:var(--bb);outline:0}
+textarea{min-height:120px;resize:vertical}
+.ok{display:none;border:1px solid var(--bb);background:rgba(77,142,255,.08);border-radius:8px;padding:10px 12px;font-size:14px}
+.pills{display:grid;gap:10px;align-content:start}
+.pl{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;text-decoration:none;transition:border-color .2s}
+.pl:hover{border-color:var(--bb)}
+.pl svg{width:40px;height:40px}
+.pl b{display:block;font-size:15px;font-weight:600}.pl span{font-size:13px;overflow-wrap:anywhere}
+.pl em{font:normal 14px var(--mono);color:var(--mu)}
+footer{text-align:center;padding:40px 16px;color:var(--mu);font-size:13px;border-top:1px solid var(--bd)}
+footer span{color:var(--blue);font-family:var(--mono)}
+@media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.cur,.badge::before{animation:none}}
+@media(max-width:1100px){.nl{display:none}.lm{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+@media(max-width:860px){.board,.ct{grid-template-columns:minmax(0,1fr)}.ex{grid-template-columns:minmax(0,1fr)}.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.xp{grid-template-columns:minmax(0,1fr);gap:6px}section{padding-block:80px}}
+@media(max-width:520px){.sk,.meta,.res{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav aria-label="Primary">
+  <a href="#hero" class="logo">DY.AI</a>
+  <ul class="nl">
+    <li><a href="#now">Now</a></li><li><a href="#workflows">Workflows</a></li><li><a href="#leadgen">Lead Gen</a></li>
+    <li><a href="#reliability">Reliability</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Education</a></li>
+    <li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://drive.google.com/file/d/1Z7Y1ncGfqJTfpmdlcLCOT6mpsh-TOxjc/view?usp=sharing" class="nbtn" target="_blank" rel="noopener">Resume ↗</a>
+</nav>
+
+<main>
+<section id="hero">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="hi fade">
+    <div class="badge">AI AUTOMATION ENGINEER · MUMBAI, INDIA</div>
+    <h1>Dhruv <span>Yadav</span></h1>
+    <div class="typing"><span id="typed">AI Automation Engineer</span><span class="cur" aria-hidden="true">|</span></div>
+    <p class="hd">I build <strong>AI automation systems</strong> on Make.com and n8n. One turns <strong>a single prompt into a full social media post</strong> with images, hashtags and AI video. Another is a <strong>signal-based lead generation system</strong> that finds companies ready to buy and starts the conversation.</p>
+    <div class="btns">
+      <a href="#leadgen" class="bp">Explore the lead engine →</a>
+      <a href="https://drive.google.com/file/d/1Z7Y1ncGfqJTfpmdlcLCOT6mpsh-TOxjc/view?usp=sharing" class="bo" target="_blank" rel="noopener">↓ Download Resume</a>
+      <a href="#contact" class="bo">Get in touch</a>
+    </div>
+    <div class="stats">
+      <div class="st"><b>2</b><small>AI systems shipped</small></div>
+      <div class="st"><b>1→4</b><small>Prompt to copy, tags, image, video</small></div>
+      <div class="st"><b>2</b><small>Platforms: Make.com + n8n</small></div>
+      <div class="st"><b>2026</b><small>B.Sc. IT graduate</small></div>
+    </div>
+  </div>
+</section>
+<div class="div"></div>
+
+<section id="now">
+  <div class="lbl">At a glance</div>
+  <h2 class="fade">What I've built, <span>what I'm building</span></h2>
+  <div class="board fade">
+    <div class="card"><div class="bh"><span class="dot" style="background:var(--gr)"></span>SHIPPED</div><ul>
+      <li><strong>AI social media content system</strong>: one prompt in, a full post out with copy, hashtags, images and AI video.</li>
+      <li><strong>Signal-based lead generation system</strong>: finds companies showing buying intent and turns them into qualified leads.</li>
+      <li><strong>B.Sc. IT</strong>, University of Mumbai, 2026.</li></ul></div>
+    <div class="card"><div class="bh"><span class="dot" style="background:var(--cy)"></span>IN PROGRESS</div><ul>
+      <li><strong>RAG and AI agents</strong>: assistants that answer from a company's own documents.</li></ul></div>
+    <div class="card"><div class="bh"><span class="dot" style="background:var(--or)"></span>NEXT</div><ul>
+      <li><strong>Multi-agent outreach</strong>: research, write and follow up with a human approval step.</li></ul></div>
+  </div>
+</section>
+<div class="div"></div>
+
+<section id="workflows">
+  <div class="lbl">n8n · Make.com · Agentic AI</div>
+  <h2 class="fade">Workflows that <span>do the manual work</span></h2>
+  <p class="lead fade">From content creation to the first buying signal and a booked call. Pick a stage, then a workflow, to see what triggers it and what it does.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="ex fade"><div class="wl" id="wl"></div><div class="card wd" id="wd" aria-live="polite"></div></div>
+</section>
+<div class="div"></div>
+
+<section id="leadgen">
+  <div class="lbl">Deep dive · Signal-based system</div>
+  <h2 class="fade">Lead generation <span>engine</span></h2>
+  <p class="lead fade">Four workflows hand work to each other through a shared leads table instead of calling each other directly. Each runs on its own schedule, so if one fails, the others keep going.</p>
+  <div class="lf fade" id="lf">
+    <div class="bar">
+      <div class="b"><button class="lfb" id="pp">▶ PLAY</button><button class="lfb" id="rp">↺ REPLAY</button><button class="lfb" id="sp">SPEED 1×</button></div>
+      <div class="clock" id="clk">DAY 1 · 08:00</div>
+    </div>
+    <div class="lm">
+      <div>
+        <div class="met" id="met" aria-label="Sample batch counters, illustrative"></div>
+        <div class="flow" id="flow"></div>
+        <div class="steps" id="sts" role="group" aria-label="Jump to step"></div>
+      </div>
+      <aside class="side">
+        <div class="nar">
+          <div class="nh"><span id="sn">STEP 1</span><span class="pill" id="sk">TRIGGER</span></div>
+          <h4 id="stt"></h4><p id="std"></p>
+          <div class="key" id="skey"><small>KEY IDEA</small><span id="skt"></span></div>
+          <div class="nav2"><button class="lfb" id="bk">← BACK</button><button class="lfb" id="nx">NEXT →</button></div>
+          <div class="hint">← → step · SPACE play/pause · R replay</div>
+        </div>
+        <div class="rec"><h5>LEAD RECORD</h5><p>One fictional company, filling in as it moves. Counters are illustrative.</p><dl id="rec"></dl></div>
+      </aside>
+    </div>
+  </div>
+  <div class="pipe fade" id="pipe"></div>
+</section>
+<div class="div"></div>
+
+<section id="reliability">
+  <div class="lbl">Production engineering</div>
+  <h2 class="fade">Built to run <span>while you sleep</span></h2>
+  <p class="lead fade">Anyone can build a workflow that works once. I build automations that keep working when nobody is watching: they retry, never duplicate, alert the moment something breaks, and keep a human in the loop where it matters.</p>
+  <div class="g4 fade" id="rel"></div>
+</section>
+<div class="div"></div>
+
+<section id="projects">
+  <div class="lbl">Selected work</div>
+  <h2 class="fade">What I've <span>built</span></h2>
+  <p class="lead fade">Two systems that replace manual work end to end.</p>
+  <div class="g2 fade" id="prj"></div>
+</section>
+<div class="div"></div>
+
+<section id="experience">
+  <div class="lbl">Education · Certifications</div>
+  <h2 class="fade">Education &amp; <span>learning</span></h2>
+  <div class="xp2 fade">
+    <div class="card"><div class="when">2026</div><h3>B.Sc. Information Technology</h3><p>Shankar Narayan College of Arts and Commerce, University of Mumbai. CGPI 7.80.</p>
+      <div class="chips" style="margin-top:14px"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">Excel</span><span class="chip">Power BI</span></div></div>
+    <div class="card"><div class="when">CERTIFICATIONS</div><ul style="margin-top:10px">
+      <li><strong>Claude: Beginner's Course</strong>, Gyaan-E by Physics Wallah</li>
+      <li><strong>Advanced Excel &amp; AI</strong>, Gyaan-E by Physics Wallah</li>
+      <li><strong>SQL: Beginner's Course</strong>, powered by Microsoft, PW Gyaan-E</li>
+      <li><strong>Excel Formulas: Mastery</strong>, Gyaan-E, powered by Microsoft</li></ul></div>
+  </div>
+</section>
+<div class="div"></div>
+
+<section id="skills">
+  <div class="lbl">Tech stack</div>
+  <h2 class="fade">Tools I <span>work with</span></h2>
+  <div class="sk fade" id="skl"></div>
+</section>
+<div class="div"></div>
+
+<section id="resume">
+  <div class="cvb fade">
+    <div><div class="lbl">Resume</div><h3>The full picture, on one page</h3><p>Projects, skills, education and certifications.</p></div>
+    <a href="https://drive.google.com/file/d/1Z7Y1ncGfqJTfpmdlcLCOT6mpsh-TOxjc/view?usp=sharing" class="bp" target="_blank" rel="noopener">↓ Download Resume</a>
+  </div>
+</section>
+<div class="div"></div>
+
+<section id="contact" style="text-align:center">
+  <div class="lbl">Get in touch</div>
+  <h2 class="fade">Let's work <span>together</span></h2>
+  <p class="lead fade" style="margin-inline:auto">Need content creation automated, a lead generation system or an AI agent built? Send a message or pick whichever channel suits you.</p>
+  <div class="ct fade">
+    <form class="card" id="fm" novalidate>
+      <label>Name<input id="fnm" autocomplete="name"></label>
+      <label>Email<input id="fem" type="email" autocomplete="email"></label>
+      <label>I need<select id="fty"><option>A lead generation system</option><option>Social media content automation</option><option>n8n / Make.com automation</option><option>An AI agent or RAG chatbot</option><option>To hire you full-time</option><option>Something else</option></select></label>
+      <label>Message<textarea id="fms"></textarea></label>
+      <button class="bp" type="submit" style="justify-content:center">Send message →</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+    <div class="pills" id="pills"></div>
+  </div>
+</section>
+</main>
+<footer><span>DY.AI</span> &nbsp;·&nbsp; © 2026 Dhruv Yadav &nbsp;·&nbsp; AI automation &amp; lead generation</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.fade').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+
+/* typing */
+{const words=["AI Automation Engineer","n8n & Make.com Builder","AI Content Automation","Lead Generation Systems","Agentic AI Developer"];let w=0,c=words[0].length,del=true;const el=$('typed');
+ if(!reduce)setTimeout(function tick(){const s=words[w];c+=del?-1:1;el.textContent=s.slice(0,c);
+  if(!del&&c===s.length){del=true;return setTimeout(tick,1800)}if(del&&c===0){del=false;w=(w+1)%words.length}setTimeout(tick,del?35:70)},1800);}
+
+/* hero network canvas */
+{const cv=$('cv');if(!reduce){const ctx=cv.getContext('2d');let W,H,pts=[];
+ const size=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;pts=Array.from({length:Math.min(70,Math.floor(W/20))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))};
+ size();addEventListener('resize',size);
+ (function loop(){ctx.clearRect(0,0,W,H);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  for(let a=0;a<pts.length;a++){for(let b=a+1;b<pts.length;b++){const dx=pts[a].x-pts[b].x,dy=pts[a].y-pts[b].y,d=Math.hypot(dx,dy);if(d<130){ctx.strokeStyle=`rgba(77,142,255,${.14*(1-d/130)})`;ctx.beginPath();ctx.moveTo(pts[a].x,pts[a].y);ctx.lineTo(pts[b].x,pts[b].y);ctx.stroke()}}
+   ctx.fillStyle='rgba(76,215,246,.5)';ctx.beginPath();ctx.arc(pts[a].x,pts[a].y,1.4,0,7);ctx.fill()}
+  requestAnimationFrame(loop)})();}}
+
+/* workflow explorer */
+const stages={
+ "CONTENT":[
+  {n:"Prompt-to-Post Generator",w:"ON PROMPT",d:"Type one prompt and the system builds a complete social media post: copy, hashtags, an AI image and an AI video, ready to publish.",s:["Receive the prompt","LLM writes the post copy","LLM picks relevant hashtags","AI generates the image","AI generates the video","Package everything as one post"],t:["Make.com","n8n","LLM","AI image","AI video"]}],
+ "SIGNALS":[
+  {n:"Hiring Signal Watcher",w:"SCHEDULE · HOURLY",d:"Watches job boards for companies hiring roles that signal a need, like a first SDR or a RevOps lead.",s:["Pull new job posts","Match titles against target roles","Drop agencies and duplicates","Save as a new signal"],t:["n8n","HTTP","Postgres"]},
+  {n:"Funding & News Monitor",w:"SCHEDULE · DAILY",d:"Picks up funding rounds, launches and expansions from news feeds, then keeps only companies that fit the ideal customer profile.",s:["Read RSS and news APIs","LLM extracts company + event","Check ICP fit","Save as a new signal"],t:["n8n","LLM","RSS"]},
+  {n:"Website Change Tracker",w:"SCHEDULE · WEEKLY",d:"Detects tech stack or pricing page changes on target accounts, a strong hint they're re-evaluating tools.",s:["Fetch tracked pages","Diff against last snapshot","Flag meaningful changes"],t:["Python","Docker","n8n"]}],
+ "ENRICHMENT":[
+  {n:"Contact Enrichment",w:"ON NEW SIGNAL",d:"Finds the decision maker for each signal and pulls company size, industry and a verified email.",s:["Look up company domain","Find decision maker by title","Verify email deliverability","Upsert into leads"],t:["Make.com","Enrichment API","API calling"]},
+  {n:"AI Lead Scorer",w:"ON ENRICHED",d:"An LLM reads the company's site and the signal, compares it to the ICP using RAG over past wins, and returns a score with a reason.",s:["Scrape homepage","Retrieve similar won deals","LLM scores 0–100 with reason","Gate at the score threshold"],t:["LLM","RAG","Agentic AI"]}],
+ "OUTREACH":[
+  {n:"Personalised Opener",w:"ON QUALIFIED",d:"Drafts a first line that references the exact signal, so outreach reads hand-written.",s:["Build prompt from signal + site","Generate 2 variants","Pick best by rubric"],t:["LLM","n8n"]},
+  {n:"Sequence Sender",w:"SCHEDULE · WEEKDAYS 09:00",d:"Sends emails within daily limits and in business hours, with timed follow-ups.",s:["Pick today's batch","Check sending limits","Send and log attempt","Schedule follow-up"],t:["Make.com","Email API","CRM"]}],
+ "AI AGENTS":[
+  {n:"Reply Classifier Agent",w:"ON REPLY",d:"Reads every reply, classifies intent and routes it: interested gets a booking link, not now gets a reminder, unsubscribe gets removed.",s:["Classify intent","Update CRM stage","Send booking link or reminder"],t:["Agentic AI","LLM","CRM API"]},
+  {n:"Daily Pipeline Report",w:"SCHEDULE · DAILY 18:00",d:"Summarises signals, leads, replies and meetings, and posts it to the team.",s:["Query counts","LLM writes summary","Send to email / Slack"],t:["n8n","LLM"]}]
+};
+let tab=Object.keys(stages)[0],wsel=0;
+function renderEx(){
+ $('tabs').innerHTML=Object.keys(stages).map(k=>`<button class="tab" role="tab" aria-selected="${k===tab}" data-t="${esc(k)}">${esc(k)} · ${stages[k].length}</button>`).join('');
+ const L=stages[tab];
+ $('wl').innerHTML=L.map((x,i)=>`<button class="wi" aria-selected="${i===wsel}" data-i="${i}">${esc(x.n)}<small>${esc(x.w)}</small></button>`).join('');
+ const x=L[wsel];
+ $('wd').innerHTML=`<div class="lbl" style="margin:0">${esc(tab)} · ${esc(x.w)}</div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><ol>${x.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><dl class="kv"><dt>TRIGGER</dt><dd>${esc(x.w)}</dd><dt>STACK</dt><dd class="chips">${x.t.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</dd></dl>`;
+}
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){tab=b.dataset.t;wsel=0;renderEx()}};
+$('wl').onclick=e=>{const b=e.target.closest('.wi');if(b){wsel=+b.dataset.i;renderEx()}};
+renderEx();
+
+/* lead flow */
+const WF=[
+ {h:"Workflow 1",t:"Signal watcher · hourly",n:[["sch","Schedule","Every hour","cron"],["fetch","HTTP","Fetch job posts","3 retries"],["norm","Code","Normalise","title, company, date"],["flt","Filter","Drop noise","agencies + dupes"],["sig","Postgres","signals","status: new","db"]]},
+ {h:"Workflow 2",t:"Enrichment · on new signal",n:[["dm","API","Find decision maker","by title"],["ver","API","Verify email","deliverability"],["site","HTTP","Read website","homepage"],["score","AI","LLM fit score","RAG over ICP","ai"],["gate","Gate","Score ≥ 70","else rejected"],["ql","Postgres","qualified_leads","status: enriched","db"]]},
+ {h:"Workflow 3",t:"AI outreach · weekdays 09:00",n:[["open","AI","Write opener","from the signal","ai"],["send","Email","Send sequence","daily limit"],["log","Postgres","Log attempt","outreach history","db"]]},
+ {h:"Workflow 4",t:"Reply agent · on reply",n:[["cls","AI","Classify reply","intent","ai"],["book","Calendar","Send booking link","if interested"],["crm","CRM","Deal created","meeting booked","db"]]}
+];
+const S=[
+ ["sch","TRIGGER","08:00","Hourly trigger fires","The signal watcher wakes up on schedule. No one has to press a button.","Every workflow runs on its own clock, so a slow one never blocks the others.",{},{}],
+ ["fetch","HTTP","08:00","Fetch new job posts","Pulls the last hour of job posts for target roles like 'first SDR' and 'Head of Sales'.","Retries 3 times with backoff before giving up, so a flaky API doesn't lose signals.",{found:42},{}],
+ ["norm","CODE","08:01","Normalise the signal","Cleans company names, domains and dates into one consistent shape.","Clean data at the door means every later step can trust it.",{},{company:"Northwind Freight",signal:"Hiring: first SDR",domain:"northwind.example"}],
+ ["flt","FILTER","08:01","Drop the noise","Removes recruiting agencies, companies already in the CRM, and duplicates.","Filtering early saves enrichment credits, which cost money per lookup.",{dupes:11},{}],
+ ["sig","DATABASE","08:01","Save as a new signal","Upserted on the company domain with status new.","Upserting on the domain means the same company twice updates one row instead of creating two.",{},{status:"new"}],
+ ["dm","API","09:00","Find the decision maker","The enrichment workflow picks up new signals and finds the person who owns the problem.","Workflows talk through the database, not to each other, so each can be fixed or replaced alone.",{},{contact:"Head of Sales"}],
+ ["ver","API","09:00","Verify the email","Checks the address is deliverable before anything is sent.","Bounces hurt sender reputation, so unverified emails never reach outreach.",{enriched:24},{email:"verified ✓"}],
+ ["site","HTTP","09:01","Read the website","Fetches the homepage so the AI has real context about what the company does.","",{},{industry:"Logistics · 80 staff"}],
+ ["score","AI AGENT","09:01","Score fit with an LLM","An LLM compares the company and signal to the ideal customer profile, using RAG over past won deals.","The model returns a score and a reason, so every decision can be checked by a human.",{},{score:"86 / 100"}],
+ ["gate","GATE","09:01","Quality gate","Only leads scoring 70 or more move on. The rest are saved as rejected with the reason.","Rejected leads are kept, not deleted, so the threshold can be tuned later.",{passed:9,rejected:15},{}],
+ ["ql","DATABASE","09:02","Saved as qualified","The lead row is updated to enriched and ready for outreach.","",{},{status:"enriched"}],
+ ["open","AI AGENT","09:00","Write a personal opener","Next weekday at 09:00, an LLM drafts a first line that references the hiring signal.","Personalised from a real signal, not a template with a first name swapped in.",{},{opener:"Saw you're hiring your first SDR…"}],
+ ["send","EMAIL","09:05","Send within limits","Sends inside business hours and under a daily cap, then schedules a follow-up.","Daily caps protect the sending domain from being flagged as spam.",{sent:9},{status:"contacted"}],
+ ["log","DATABASE","09:05","Log the attempt","Every touch is written to outreach history so nobody is contacted twice by mistake.","",{},{attempts:"1"}],
+ ["cls","AI AGENT","14:20","Classify the reply","A reply arrives on day 3. The agent reads it and labels the intent: interested.","Not now and unsubscribe replies are handled too, automatically and politely.",{replies:3},{reply:"Interested"}],
+ ["book","CALENDAR","14:20","Send the booking link","The agent replies with a booking link and the meeting lands on the calendar.","",{},{status:"meeting booked"}],
+ ["crm","CRM","14:21","Deal created in CRM","A deal is created with the full history attached: signal, score, opener and reply.","Sales walks into the call already knowing why this company is a fit.",{meetings:1},{stage:"Discovery call"}]
+];
+const M=[["found","Signals found"],["dupes","Noise removed"],["enriched","Enriched"],["passed","Passed gate"],["rejected","Rejected"],["sent","Emails sent"],["replies","Replies"],["meetings","Meetings"]];
+const R=["company","domain","signal","contact","email","industry","score","opener","reply","status","stage","attempts"];
+let st=0,timer=null,speed=1;
+$('flow').innerHTML=WF.map(w=>`<div class="wf"><div class="wfh"><b>${esc(w.h)}</b> · ${esc(w.t)}</div><div class="nodes">${w.n.map(n=>`<button class="nd ${n[4]||''}" data-n="${n[0]}"><span class="tag">running</span><i>${esc(n[1])}</i><b>${esc(n[2])}</b><small>${esc(n[3])}</small></button>`).join('')}</div></div>`).join('');
+$('sts').innerHTML=S.map((_,i)=>`<button class="sd" data-s="${i}" aria-label="Step ${i+1}"></button>`).join('');
+const idx=Object.fromEntries(S.map((s,i)=>[s[0],i]));
+function renderLF(){
+ const cnt={},rec={},day=st>=14?3:st>=11?2:1;let fresh={};
+ S.slice(0,st+1).forEach((s,i)=>{Object.assign(cnt,s[6]);Object.assign(rec,s[7]);if(i===st)fresh=s[7]});
+ $('met').innerHTML=M.map(([k,l])=>`<div class="mt ${k in S[st][6]?'hot':''}"><small>${esc(l)}</small><b>${cnt[k]??0}</b></div>`).join('');
+ document.querySelectorAll('.nd').forEach(n=>{const i=idx[n.dataset.n];n.classList.toggle('on',i===st);n.classList.toggle('done',i<st)});
+ document.querySelectorAll('.sd').forEach((d,i)=>{d.className='sd'+(i<st?' done':i===st?' on':'')});
+ const s=S[st];
+ $('sn').textContent=`STEP ${st+1} / ${S.length}`;$('sk').textContent=s[1];$('stt').textContent=s[3];$('std').textContent=s[4];
+ $('skey').hidden=!s[5];$('skt').textContent=s[5];
+ $('clk').textContent=`DAY ${day} · ${s[2]}`;
+ $('rec').innerHTML=R.map(k=>`<dt>${k}</dt><dd class="${k in fresh?'new':''}">${rec[k]?esc(rec[k]):'—'}</dd>`).join('');
+}
+const go=i=>{st=Math.max(0,Math.min(S.length-1,i));renderLF()};
+const stop=()=>{clearTimeout(timer);timer=null;$('pp').textContent='▶ PLAY'};
+const tick=()=>{if(st>=S.length-1){stop();return}go(st+1);timer=setTimeout(tick,2600/speed)};
+const play=()=>{if(timer){stop();return}if(st>=S.length-1)go(0);$('pp').textContent='❚❚ PAUSE';timer=setTimeout(tick,2600/speed)};
+$('pp').onclick=play;
+$('rp').onclick=()=>{stop();go(0);play()};
+$('sp').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('sp').textContent=`SPEED ${speed}×`};
+$('bk').onclick=()=>{stop();go(st-1)};$('nx').onclick=()=>{stop();go(st+1)};
+$('sts').onclick=e=>{const b=e.target.closest('.sd');if(b){stop();go(+b.dataset.s)}};
+$('flow').onclick=e=>{const b=e.target.closest('.nd');if(b&&b.dataset.n in idx){stop();go(idx[b.dataset.n])}};
+document.addEventListener('keydown',e=>{
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ const r=$('lf').getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)return;
+ if(e.key==='ArrowRight'){stop();go(st+1)}else if(e.key==='ArrowLeft'){stop();go(st-1)}
+ else if(e.key===' '){e.preventDefault();play()}else if(e.key==='r'||e.key==='R'){stop();go(0);play()}
+});
+renderLF();
+const lfo=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!reduce&&st===0&&!timer){play();lfo.disconnect()}},{threshold:.4});lfo.observe($('lf'));
+const pd=["Watches job boards and news for buying signals, filters noise and saves each company once.","Finds the decision maker, verifies the email, and has an LLM score fit against the ICP.","Writes a personal opener from the signal and sends within safe daily limits.","Reads replies, books meetings for interested leads and creates the deal in the CRM."];
+$('pipe').innerHTML=WF.map((w,i)=>{const [a,b]=w.t.split(' · ');return `<div class="card"><div class="pw">STEP ${i+1}</div><div class="pn">${esc(a)}</div><span class="pwhen">${esc(b.toUpperCase())}</span><p>${esc(pd[i])}</p></div>`}).join('');
+
+/* reliability */
+const rel=[["Retries with backoff","Every external API call retries before failing, so a hiccup doesn't drop a lead."],["Idempotent writes","Upserts on a unique key mean re-running a workflow never creates duplicates."],["Error alerts","Failed runs trigger an error workflow that alerts me with the exact node and input."],["Human in the loop","AI decisions log a reason, and risky actions can wait for one-click approval."]];
+$('rel').innerHTML=rel.map(([h,p],i)=>`<div class="card"><div class="num">0${i+1}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+/* projects */
+const prj=[
+ {k:"MAKE.COM · N8N · GENERATIVE AI",t:"AI Social Media Content Automation",d:"Creating a social post used to mean writing copy, finding hashtags, designing an image and editing a video by hand. I automated all of it: I give the system one prompt, and it generates a complete, ready-to-publish post.",
+  f:["Prompt","Post copy","Hashtags","AI image","AI video"],
+  b:["One prompt in, a full post out: copy, hashtags, image and video in a single run","LLM and generative AI APIs chained in Make.com and n8n scenarios","Prompt templates keep tone, format and style consistent every time","Replaces hours of manual content work per post"],
+  c:["Make.com","n8n","LLM","Prompt engineering","AI image generation","AI video","API integration"],r:[["4",0,"outputs from 1 prompt"],["1",0,"input needed: the prompt"],["100%",0,"automated: copy, tags, image, video"]]},
+ {k:"SIGNAL-BASED · AGENTIC AI",t:"Signal-Based Lead Generation System",d:"Instead of cold lists, this system watches for buying signals like hiring and company news, finds the decision maker, scores fit with an LLM and writes personalised outreach automatically.",
+  f:["Signal","Enrich","AI score","Outreach","Meeting"],
+  b:["Monitors buying signals to find companies ready to buy","Enriches leads through API calls: decision maker and contact details","LLM scores every lead against the ideal customer profile","Personalised outreach written from each lead's own signal"],
+  c:["n8n","Make.com","LLM","AI agents","API calling","Python"],r:[["4",0,"stages: signal → enrich → score → outreach"],["100%",0,"of leads scored by AI"],["1:1",0,"personalised outreach for every lead"]]}
+];
+$('prj').innerHTML=prj.map(p=>`<article class="card"><div class="lbl">${esc(p.k)}</div><h3 style="font-size:21px">${esc(p.t)}</h3><p>${esc(p.d)}</p>
+ <div class="pf">${p.f.map((x,i)=>`${i?'<span class="ar">→</span>':''}<span class="fs">${esc(x)}</span>`).join('')}</div>
+ <div class="kp"><small>KEY POINTS</small><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="chips">${p.c.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>
+ <div class="res">${p.r.map(([v,ph,l])=>`<div><b class="${ph?'ph':''}">${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}</div></article>`).join('');
+
+/* skills */
+const sk=[["Automation",["n8n","Make.com","Webhooks","Schedulers"]],["AI & LLMs",["LLMs","RAG","Agentic AI","Prompt engineering","AI image & video generation"]],["Code & APIs",["Python","REST APIs","JSON","Integrations"]],["DevOps & Data",["Docker","Git","GitHub","SQL","PostgreSQL"]]];
+$('skl').innerHTML=sk.map(([h,l])=>`<div class="card"><h3>${esc(h)}</h3><div class="chips">${l.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div>`).join('');
+
+/* contact */
+const ic=(p,bg)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="${bg}"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
+const ways=[
+ ["Email","dhruvy10102005@gmail.com","mailto:dhruvy10102005@gmail.com",ic('<rect x="10" y="13" width="20" height="14" rx="3"/><path d="m11 15 9 6 9-6"/>',"#2a3b5c"),1],
+ ["LinkedIn","linkedin.com/in/dhruv-yadav-96a5322b9","https://www.linkedin.com/in/dhruv-yadav-96a5322b9/",ic('<path d="M14 18v9M14 13.5v.5M19 27v-5a4 4 0 0 1 8 0v5M19 18v9"/>',"#0a66c2"),1],
+ ["WhatsApp","+91 81690 66707","https://wa.me/918169066707",ic('<path d="M12 29l1.5-4.2A8.5 8.5 0 1 1 17 27.6z"/><path d="M17 17c0 3.3 2.7 6 6 6"/>',"#1f9d55"),1],
+ ["Phone","+91 81690 66707","tel:+918169066707",ic('<path d="M14 11h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 12 13a2 2 0 0 1 2-2z"/>',"#c2410c"),1]
+];
+$('pills').innerHTML=ways.map(([b,v,h,i,real])=>`<a class="pl" href="${h}" target="_blank" rel="noopener">${i}<div><b>${esc(b)}</b><span class="${real?'':'ph'}">${esc(v)}</span></div><em>↗</em></a>`).join('');
+$('fm').addEventListener('submit',e=>{e.preventDefault();const ok=$('ok'),n=$('fnm').value.trim(),em=$('fem').value.trim(),m=$('fms').value.trim();ok.style.display='block';
+ ok.textContent=(!n||!/^\S+@\S+\.\S+$/.test(em)||!m)?'Please add your name, a valid email and a short message.':`Thanks ${n}. This is a preview, so nothing was sent. On the live site this form will reach Dhruv directly.`});
+}
+</script>
+</body>
+</html>
